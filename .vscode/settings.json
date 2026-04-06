@@ -1,0 +1,14 @@
+{
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.suggest.selectionMode": "always",
+    "[cpp]": {
+        "C_Cpp.intelliSenseEngine": "Disabled",
+        "editor.quickSuggestions": {
+            "other": "off",
+            "comments": "off",
+            "strings": "off"
+        },
+        "editor.suggestOnTriggerCharacters": false,
+        "editor.inlineSuggest.enabled": false
+    }
+}
