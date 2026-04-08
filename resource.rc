@@ -1,0 +1,15 @@
+#include "resource.h"
+#include <windows.h>
+
+// Definición del Diálogo
+DLG_MAIN DIALOG 0, 0, 700, 450
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Visualizador de Arbol 2D - Juliaca 2026"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Plano Geométrico", -1, 10, 40, 350, 350
+    LTEXT           "Coordenada X:", -1, 20, 15, 60, 10
+    EDITTEXT        EDITX, 85, 13, 40, 12, ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Coordenada Y:", -1, 140, 15, 60, 10
+    EDITTEXT        EDITY, 205, 13, 40, 12, ES_AUTOHSCROLL | ES_READONLY
+END
