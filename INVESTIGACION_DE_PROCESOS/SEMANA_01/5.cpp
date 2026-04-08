@@ -3,15 +3,11 @@
 using namespace std;
 
 int main() {
-    // Definimos dimensiones máximas para los arreglos manuales
     int filas, variables;
     double mat[20][20];
-
-    cout << "=== SOLUCIONADOR DE SISTEMAS (METODO DEL CUADERNO) ===" << endl;
-    cout << "Ecuaciones: "; cin >> filas;
-    cout << "Variables: "; cin >> variables;
-
-    // La columna de resultados es la (variables + 1)
+    cout << "numero de Ecuaciones(lineas): "; cin >> filas;
+    cout << "numero de Variables: "; cin >> variables;
+    // columna de resultados es la variable mas uno que es las respuestas o la matrix aumentada
     int columnas = variables + 1;
 
     cout << "Ingresa la matriz aumentada:" << endl;
@@ -20,14 +16,12 @@ int main() {
             cin >> mat[i][j];
         }
     }
-
-    // --- PROCESO DE TRANSFORMACION ---
+    //transformacion
     for (int i = 0; i < filas && i < variables; i++) {
-        
-        // 1. IDENTIFICAR PIVOTE (P)
+        // 1.IDENTIFICAR PIVOTE
         double p = mat[i][i];
 
-        // Si el pivote es 0, buscamos intercambiar con una fila de abajo (como en el Ejercicio 6)
+        // si el pivote es 0, buscamos intercambiar con una fila de abajo (como en el Ejercicio 6)
         if (p == 0) {
             for (int k = i + 1; k < filas; k++) {
                 if (mat[k][i] != 0) {
@@ -42,7 +36,7 @@ int main() {
             }
         }
 
-        // Si después del intercambio p sigue siendo 0, saltamos a la siguiente columna
+        // si después del intercambio p sigue siendo 0, saltamos a la siguiente columna
         if (p == 0) continue;
 
         // 2. OPERACION: nLi = Li / P (Igual que en tus apuntes)
@@ -62,7 +56,7 @@ int main() {
         }
     }
 
-    // --- MOSTRAR MATRIZ FINAL ---
+    //MOSTRAR MATRIZ FINAL
     cout << "\nMatriz de Transformacion Final:" << endl;
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < columnas; j++) {
@@ -74,23 +68,23 @@ int main() {
         cout << endl;
     }
 
-    // --- ANALISIS DE RESULTADOS ---
+    // ANALISIS DE RESULTADOS
     bool incompatible = false;
     for (int i = 0; i < filas; i++) {
         bool cerosEnVariables = true;
         for (int j = 0; j < variables; j++) {
             if (mat[i][j] != 0) cerosEnVariables = false;
         }
-        // Si detecta 0 = 1 (como en tu Ejercicio 1)
+        // si detecta 0 = 1 (como en tu Ejercicio 1)
         if (cerosEnVariables && mat[i][variables] != 0) {
             incompatible = true;
         }
     }
 
     if (incompatible) {
-        cout << "\nRESULTADO: No tiene solucion, es incompatible (0 = numero)." << endl;
+        cout << "\nRESULTADO: no tiene solucion, es incompatible (0 = numero)." << endl;
     } else {
-        cout << "\nRESULTADO: Proceso terminado exitosamente." << endl;
+        cout << "\nRESULTADO: proceso terminado exitosamente." << endl;
     }
 
     return 0;
